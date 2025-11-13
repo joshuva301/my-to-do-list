@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple To-Do List</title>
+<style>
+    body {
+        background: linear-gradient(135deg, skyblue, lightblue);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        color: black;
+    }
+
+    input {
+        width: 70%;
+        padding: 10px;
+        border: 2px solid skyblue;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: lightblue;
+    }
+
+    button {
+        background-color: skyblue;
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin-left: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: lightblue;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    li {
+        background: whitesmoke;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+    li:hover {
+        background: lightgray;
+    }
+
+    li button {
+        background-color: tomato;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        color: white;
+    }
+
+    li button:hover {
+        background-color: red;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 My To-Do List</h2>
+        <input id="two" placeholder="Enter a task">
+        <button onclick="change()">Add</button>
+        <ul id="one">
+            <li>Hello
+                <button onclick="changeitem(event)">Delete</button>
+            </li>
+        </ul>
+    </div>
+
+<script>
+    var ul = document.getElementById("one")
+    var input = document.getElementById("two")
+    
+    function change() {
+        if (input.value.trim() === "") {
+            alert("Please enter a task!");
+            return;
+        }
+        var ullist = document.createElement("li")
+        ullist.innerHTML = input.value + " <button onclick='changeitem(event)'>Delete</button>"
+        ul.append(ullist)
+        input.value = ""
+    }
+
+    function changeitem(event) {
+        event.target.parentElement.remove()
+    }
+</script>
+</body>
+</html>
